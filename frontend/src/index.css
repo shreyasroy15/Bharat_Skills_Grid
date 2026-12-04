@@ -1,0 +1,49 @@
+@import "tailwindcss";
+
+@theme {
+  --color-saffron: #EA580C;
+  --color-saffron-dark: #C2410C;
+  --color-emerald-brand: #047857;
+  --color-emerald-dark: #065F46;
+  --color-terracotta: #B45309;
+  --color-gold: #D4A72C;
+  --color-cream: #FFFDF7;
+  --color-cream-muted: #F9F5EB;
+  --color-ink: #17211C;
+  --color-ink-muted: #4A5A52;
+  --font-sans: "Plus Jakarta Sans", "Hind Siliguri", "Noto Sans Devanagari", system-ui, -apple-system, sans-serif;
+}
+
+@layer base {
+  html {
+    scroll-behavior: smooth;
+    font-family: var(--font-sans);
+    background-color: #FFFDF7;
+    color: #17211C;
+  }
+
+  body {
+    margin: 0;
+    background-color: #FFFDF7;
+    color: #17211C;
+    min-height: 100vh;
+  }
+}
+
+.bharat-card {
+  background-color: #FFFFFF;
+  border: 1px solid #EFE7D6;
+  border-radius: 1rem;
+  box-shadow: 0 8px 24px -12px rgba(23, 33, 28, 0.08);
+  transition: transform 0.2s ease, box-shadow 0.2s ease, border-color 0.2s ease;
+}
+
+.bharat-card:hover {
+  box-shadow: 0 14px 30px -12px rgba(234, 88, 12, 0.12);
+  border-color: #E7D7B9;
+}
+
+.bharat-weave-border {
+  background-image: linear-gradient(90deg, #EA580C 0%, #D4A72C 50%, #047857 100%);
+  height: 3px;
+}
