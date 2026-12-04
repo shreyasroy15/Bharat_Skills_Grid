@@ -38,10 +38,10 @@ Required Backend Environment Variables:
 ---
 
 ## 3. Frontend Deployment (Vercel)
-- **Root Directory**: `frontend`
+- **Root Directory**: `frontend` (recommended) — or deploy directly from the repository root, which uses root [vercel.json](../vercel.json) (`installCommand`, `buildCommand`, `outputDirectory: frontend/dist`, and SPA rewrites).
 - **Framework Preset**: Vite
-- **Build Command**: `npm run build`
-- **Output Directory**: `dist`
+- **Build Command**: `npm run build` (when Root Directory is `frontend`)
+- **Output Directory**: `dist` (when Root Directory is `frontend`)
 
 Required Frontend Environment Variables:
 - `VITE_API_BASE_URL=https://your-backend.onrender.com/api/v1`

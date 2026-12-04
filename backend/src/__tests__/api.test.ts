@@ -6,6 +6,7 @@ import { runMigrations } from '../db/migrate.js';
 import { seedDatabase } from '../db/seed.js';
 import { closeDb } from '../db/index.js';
 import { env } from '../config/env.js';
+import { isPaymentDemoMode } from '../services/payment.service.js';
 
 const app = createApp();
 
@@ -228,7 +229,7 @@ describe('BharatSkill-Grid Full-Stack REST API Integration & Journeys', () => {
     expect(pay1.status).toBe(201);
     createdPaymentId = pay1.body.data.payment.id;
     createdOrderId = pay1.body.data.payment.providerOrderId;
-    expect(pay1.body.data.payment.isDemoMode).toBe(true);
+    expect(pay1.body.data.payment.isDemoMode).toBe(isPaymentDemoMode());
 
     // Replay same idempotencyKey returns existing payment
     const pay2 = await request(app)
@@ -244,13 +245,23 @@ describe('BharatSkill-Grid Full-Stack REST API Integration & Journeys', () => {
     expect(pay2.body.data.payment.id).toBe(createdPaymentId);
 
     // Verify & release milestone payment
+    const providerPaymentId = 'demo_pay_test_001';
+    const providerSignature =
+      !pay1.body.data.payment.isDemoMode && env.razorpayKeySecret
+        ? crypto
+            .createHmac('sha256', env.razorpayKeySecret)
+            .update(`${createdOrderId}|${providerPaymentId}`)
+            .digest('hex')
+        : undefined;
+
     const verifyRes = await request(app)
       .post('/api/v1/payments/verify')
       .set('Authorization', `Bearer ${clientToken}`)
       .send({
         paymentId: createdPaymentId,
         providerOrderId: createdOrderId,
-        providerPaymentId: 'demo_pay_test_001',
+        providerPaymentId,
+        ...(providerSignature ? { providerSignature } : {}),
         action: 'release',
       });
     expect(verifyRes.status).toBe(200);
