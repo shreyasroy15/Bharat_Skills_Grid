@@ -16,7 +16,7 @@ DATABASE_URL="postgresql://..." npm run db:seed
 
 ## 2. Backend Deployment (Render / Node.js Host)
 - **Root Directory**: `backend`
-- **Build Command**: `npm install && npm run build`
+- **Build Command**: `npm install --include=dev && npm run build`
 - **Start Command**: `npm run start`
 - **Health Check Path**: `/api/v1/health`
 
